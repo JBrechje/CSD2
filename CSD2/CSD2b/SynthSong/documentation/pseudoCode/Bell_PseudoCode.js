@@ -36,24 +36,27 @@ EACH note IN melody{
     baseAmplitude = amplitude
 
 
-    //4 partials
-    DO THIS 4 TIMES
+    
     EACH partial IN partialRatios{
+        //4 partials
+        DO THIS 4 TIMES{
 
-        partialFrequency = baseFrequency * partialRatio[index]; //partials frequency
-        //generate oscillator for each partial
-        oscillator.setFrequency(partialFrequency);
-
-
-        //generate sinewave
-        oscillatorSample = oscillator.getSample();
+            partialFrequency = baseFrequency * partialRatio[index]; //partials frequency
+            //generate oscillator for each partial
+            oscillator.setFrequency(partialFrequency);
 
 
-        //generate amplitude for each partial
-        partialAmplitude = baseAmplitude * partialAmplitudes[index];
+            //generate sinewave
+            oscillatorSample = oscillator.getSample();
 
-        // here envelope is viewed as a signal generator, hence the getSample instead of getValue
-        envelopeAmplitude = envelope.getSample();
+
+            //generate amplitude for each partial
+            partialAmplitude = baseAmplitude * partialAmplitudes[index];
+
+            // here envelope is viewed as a signal generator, hence the getSample instead of getValue
+            envelopeAmplitude = envelope.getSample();
+    
+        }
 
         //apply amplitude and envelope
         partialOutput = oscillatorSample * partialAmplitud * envelopeAmplitude;
